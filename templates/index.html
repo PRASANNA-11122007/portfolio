@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ profile.name }} | Web Developer & CSE Student</title>
+<meta name="description" content="Portfolio of {{ profile.name }}, a Computer Science Engineering student and web developer building responsive websites with HTML, CSS, JavaScript, Python and Flask.">
+<meta property="og:title" content="{{ profile.name }} | Web Developer Portfolio">
+<meta property="og:description" content="Projects, skills, experience and contact details of {{ profile.name }}.">
+<meta name="theme-color" content="#0a0e1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div id="loader"><div class="ring"></div></div>
+
+<header class="nav" id="nav">
+  <a href="#home" class="logo">{{ profile.name }}</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#experience">Experience</a><a href="#education">Education</a>
+    <a href="#certificates">Certificates</a><a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="typed-line">I'm a <span id="typed" data-words='{{ typed | tojson | forceescape }}'></span><i class="caret"></i></p>
+      <p class="role">{{ profile.role }}</p>
+      <p class="lead">{{ profile.intro }}</p>
+      <div class="btns">
+        <a class="btn primary" href="{{ url_for('download_resume') }}">Download Resume</a>
+        <a class="btn ghost" href="#projects">View Projects</a>
+      </div>
+      <div class="social">
+        <a href="{{ profile.github }}" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:{{ profile.email }}" aria-label="Email">Email</a>
+      </div>
+    </div>
+    <div class="code-card" aria-hidden="true">
+<pre><span class="c">// prasanna.js</span>
+<span class="k">const</span> developer = {
+  name: <span class="s">"Prasanna P."</span>,
+  studying: <span class="s">"B.E. CSE"</span>,
+  builds: [<span class="s">"websites"</span>, <span class="s">"Flask apps"</span>],
+  learning: <span class="s">"full-stack"</span>,
+  openToWork: <span class="k">true</span>
+};</pre>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap about-grid">
+    <div class="photo reveal"><img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Portrait of Prasanna P."></div>
+    <div class="reveal">
+      <h2>About me</h2>
+      <p>I'm a Computer Science and Engineering student who enjoys turning ideas into working software. I'm especially interested in web technologies and in how the frontend, backend and database of an application fit together.</p>
+      <p>I've built and deployed real websites for businesses, including a hospital website and an event planning site. That work taught me how to deal with client requirements, responsive layouts and live hosting, and it pushed me to learn backend development with Python, Flask and MySQL.</p>
+      <p>I'm still growing as a developer, and I'm looking for opportunities to build more and learn from experienced teams.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section alt">
+  <div class="wrap">
+    <h2 class="reveal">Technical skills</h2>
+    <p class="sub reveal">Honest levels: what I use comfortably and what I'm still learning.</p>
+    <div class="skills">
+      {% for s in skills %}
+      <div class="skill reveal">
+        <div class="skill-top"><strong>{{ s.name }}</strong><span>{{ s.level }}</span></div>
+        <div class="bar"><i data-w="{{ s.percent }}"></i></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <p class="sub reveal">Real websites and one hackathon concept. Filter by technology.</p>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="chip active" data-filter="all">All</button>
+      {% for f in filters %}<button class="chip" data-filter="{{ f | lower }}">{{ f }}</button>{% endfor %}
+    </div>
+    <div class="cards">
+      {% for p in projects %}
+      <article class="card project reveal" data-tech="{{ p.tech | join(',') | lower }}">
+        <div class="thumb"><span>{{ p.initials }}</span><em class="badge">{{ p.status }}</em></div>
+        <div class="card-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.desc }}</p>
+          <ul class="tags">{% for t in p.tech %}<li>{{ t }}</li>{% endfor %}</ul>
+          <div class="card-btns">
+            {% if p.url %}<a class="btn small primary" href="{{ p.url }}" target="_blank" rel="noopener">View project</a>
+            {% else %}<span class="btn small disabled">Live link soon</span>{% endif %}
+            {% if p.github %}<a class="btn small ghost" href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>
+            {% else %}<span class="btn small disabled">Private code</span>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section alt">
+  <div class="wrap narrow">
+    <h2 class="reveal">Experience</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <h3>Thiranex Internship <em class="badge live">Ongoing</em></h3>
+        <p>Completing hands-on development tasks, including this full-stack portfolio built with Flask and MySQL.</p>
+      </div>
+      <div class="tl-item reveal">
+        <h3>Web Design Intern, Elshaddai Global Solutions</h3>
+        <ul>
+          <li>Customized website layouts and page content using HTML, CSS and existing web templates.</li>
+          <li>Supported visual consistency, page structure and basic on-page SEO improvements.</li>
+          <li>Worked on website updates for real client and project requirements.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section">
+  <div class="wrap narrow">
+    <h2 class="reveal">Education</h2>
+    <div class="card edu reveal">
+      <h3>Bachelor of Engineering (B.E.), Computer Science and Engineering</h3>
+      <p>SRM TRP Engineering College, Tiruchirappalli</p><p>Expected graduation: 2029</p>
+    </div>
+  </div>
+</section>
+
+<section id="certificates" class="section alt">
+  <div class="wrap">
+    <h2 class="reveal">Certificates & achievements</h2>
+    <div class="cards three">
+      {% for c in certificates %}
+      <div class="card cert reveal"><h3>{{ c.title }}</h3><p>{{ c.issuer }}</p><small>{{ c.note }}</small></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <h2>Get in touch</h2>
+      <p>Have an opportunity, a project or a question? Send a message and I'll reply by email.</p>
+      <p class="links">
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+    <form id="contactForm" class="form reveal" novalidate>
+      <label>Name<input name="name" type="text" maxlength="100" required autocomplete="name"><small class="err"></small></label>
+      <label>Email<input name="email" type="email" maxlength="150" required autocomplete="email"><small class="err"></small></label>
+      <label>Subject<input name="subject" type="text" maxlength="150" required><small class="err"></small></label>
+      <label>Message<textarea name="message" rows="5" maxlength="3000" required></textarea><small class="err"></small></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit" id="sendBtn">Send message</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><p>&copy; <span id="yr"></span> {{ profile.name }}. Built with Flask, MySQL, HTML, CSS and JavaScript.</p></footer>
+<button id="toTop" aria-label="Back to top">&uarr;</button>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
